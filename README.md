@@ -1,13 +1,17 @@
-# 博客评论自动填充（Chromium MV3 扩展）
+# 博客评论自动填充（Firefox 分支 · Firefox 扩展）
 
-在博客文章页的评论表单里，自动填入**昵称、邮箱、网址**。空白字段才填，已有内容不覆盖。适用于 Microsoft Edge、Google Chrome、Thorium 等 Chromium 浏览器。
+> 当前分支为 `firefox`，专门维护 Firefox（MV3）版本；通用主干在 `main`，Edge 版本在 `edge`。
 
-## 安装
+在博客文章页的评论表单里，自动填入**昵称、邮箱、网址**。空白字段才填，已有内容不覆盖。使用 MV3 `content_scripts` + `chrome.storage.sync`，Firefox 109+ 可直接运行。
 
-1. 打开扩展管理页（Edge 地址栏输入 `edge://extensions/`，Chrome / Thorium 输入 `chrome://extensions/`）
-2. 打开左下角（或侧边栏）的「开发人员模式」
-3. 点「加载解压缩的扩展」，选择**本文件夹**（包含 `manifest.json` 的那一层）
-4. 在工具栏的扩展菜单里固定「博客评论自动填充」图标，点开 → 「编辑昵称 / 邮箱 / 网址」填写并保存
+## 安装（Firefox 临时调试加载）
+
+1. 克隆并切换到 `firefox` 分支：`git clone -b firefox https://github.com/Ficorcc/blog-comment-autofill.git`
+2. 打开 Firefox，地址栏输入 `about:debugging#/runtime/this-firefox`
+3. 点击「临时载入附加组件…」（Load Temporary Add-on），选择本目录下的 `manifest.json`
+4. 在工具栏扩展列表中找到「博客评论自动填充」，点开 → 「编辑昵称 / 邮箱 / 网址」填写并保存
+
+> 提示：通过 `about:debugging` 临时加载的扩展在 Firefox 完全退出后会卸载，重新执行第 2～3 步即可；正式签名后可通过 Mozilla Add-ons 长期安装。
 
 ## 使用
 
@@ -51,4 +55,4 @@ node --check popup.js
 node --check options.js
 ```
 
-修改代码后，在 `edge://extensions/` 里点该扩展的「刷新」按钮，再刷新目标网页即可生效。
+修改代码后，在 `about:debugging#/runtime/this-firefox` 里点该扩展的「重新加载」（Reload）按钮，再刷新目标网页即可生效。
