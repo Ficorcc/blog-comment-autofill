@@ -1,10 +1,12 @@
-# 博客评论自动填充（Chromium MV3 扩展）
+# 博客评论自动填充（Edge 分支 · Microsoft Edge 扩展）
 
-在博客文章页的评论表单里，自动填入**昵称、邮箱、网址**。空白字段才填，已有内容不覆盖。适用于 Microsoft Edge、Google Chrome、Thorium 等 Chromium 浏览器。
+> 当前分支为 `edge`，专门维护 Microsoft Edge 版本；通用主干在 `main`，Firefox 适配在 `firefox`。
+
+在博客文章页的评论表单里，自动填入**昵称、邮箱、网址**。空白字段才填，已有内容不覆盖。本分支面向 Microsoft Edge（MV3）。
 
 ## 安装
 
-1. 打开扩展管理页（Edge 地址栏输入 `edge://extensions/`，Chrome / Thorium 输入 `chrome://extensions/`）
+1. 打开 Edge，地址栏输入 `edge://extensions/`
 2. 打开左下角（或侧边栏）的「开发人员模式」
 3. 点「加载解压缩的扩展」，选择**本文件夹**（包含 `manifest.json` 的那一层）
 4. 在工具栏的扩展菜单里固定「博客评论自动填充」图标，点开 → 「编辑昵称 / 邮箱 / 网址」填写并保存
