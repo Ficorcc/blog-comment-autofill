@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "博客评论自动填充",
+  "version": "1.0.0",
+  "description": "在博客评论表单中自动填入昵称、邮箱和网址。",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["matcher.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "博客评论自动填充",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

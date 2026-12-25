@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>博客评论自动填充</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <h1>评论自动填充</h1>
+    <p class="site">当前站点：<strong id="host">—</strong></p>
+  </header>
+
+  <main>
+    <label class="row">
+      <span>本站点自动填充</span>
+      <input type="checkbox" id="siteAuto" disabled>
+    </label>
+    <label class="row">
+      <span>所有站点自动填充</span>
+      <input type="checkbox" id="globalAuto">
+    </label>
+
+    <button id="fillNow" class="primary" type="button" disabled>立即填充此页</button>
+    <p id="status" class="status" role="status"></p>
+
+    <button id="openOptions" class="link" type="button">编辑昵称 / 邮箱 / 网址</button>
+    <p id="profileHint" class="hint"></p>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

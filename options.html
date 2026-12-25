@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>博客评论自动填充 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <h1>博客评论自动填充</h1>
+    <p class="sub">填写一次，之后在博客评论表单里自动填入昵称、邮箱和网址。</p>
+
+    <form id="profileForm">
+      <fieldset>
+        <legend>身份信息</legend>
+        <label for="nickname">昵称</label>
+        <input id="nickname" type="text" autocomplete="nickname" placeholder="例如：Ficor">
+
+        <label for="email">邮箱</label>
+        <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+
+        <label for="url">网址</label>
+        <input id="url" type="text" autocomplete="url" placeholder="https://example.com（可省略 https://）">
+      </fieldset>
+
+      <fieldset>
+        <legend>行为</legend>
+        <label class="check">
+          <input id="autoFill" type="checkbox">
+          访问网页时自动填充空的评论字段
+        </label>
+        <p class="hint">不会覆盖已填写的内容；含密码的登录/注册表单、搜索框、验证码和支付字段会被跳过。</p>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary">保存</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+    </form>
+
+    <section>
+      <h2>已停用自动填充的站点</h2>
+      <p class="hint">在扩展弹窗里可以针对当前站点快速开关。</p>
+      <ul id="hostList" class="hosts"></ul>
+      <p id="emptyHosts" class="hint">暂无停用站点。</p>
+    </section>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
